@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Total</title>
+</head>
+<body>
+    <h1>Can I Take Your Order?</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Calculate Total</button>
+    </form>
+
+    {% if result != None %}
+        <h2>Your order total is ${{ result|floatformat:2 }}</h2>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result is not None %}
+        <h2>Result:</h2>
+        <p>{{ result }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Other CodingBat Challenges</h2>
+
+    <ul>
+        <li>
+            <a href="{% url 'font_times' %}">
+                Font Times
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'no_teen_sum' %}">
+                No Teen Sum
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'xyz_there' %}">
+                XYZ There
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'centered_average' %}">
+                Centered Average
+            </a>
+        </li>
+    </ul>
+
+    <p>
+        <a href="{% url 'home' %}">Back to Home</a>
+    </p>
+</body>
+</html>
